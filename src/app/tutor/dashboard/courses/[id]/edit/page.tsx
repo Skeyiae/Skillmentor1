@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { prisma } from "@/../lib/prisma";
+import { prisma } from '@/../lib/prisma';
 import CourseForm from "../../course-form";
 
 export default async function EditCoursePage({

@@ -10,21 +10,20 @@ export async function GET() {
         description: true,
         imageUrl: true,
       },
-      orderBy: { id: "desc" }, // opsional: terbaru muncul dulu
+      orderBy: { id: "desc" },
     });
 
-    return NextResponse.json(courses);
-  } catch (error: any) {
-    // ✅ Tambah logging lebih jelas
-    console.error("❌ Failed to fetch courses:", error);
-    
-    // ✅ Kembalikan error detail supaya di browser kelihatan
+    // 🔒 hardening (opsional tapi aman)
     return NextResponse.json(
-      { 
-        error: true, 
-        message: error.message, 
-        // stack: error.stack // uncomment ini kalau mau detail stack di dev
-      }, 
+      courses.map(c => ({
+        ...c,
+        id: Number(c.id),
+      }))
+    );
+  } catch (error: any) {
+    console.error("❌ Failed to fetch courses:", error);
+    return NextResponse.json(
+      { error: true, message: error.message },
       { status: 500 }
     );
   }
